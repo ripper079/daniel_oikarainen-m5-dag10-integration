@@ -16,4 +16,26 @@ export type SenasteSvar<T> = { gammal: true } | { gammal: false; data: T };
 
 export function senasteVinner<A extends unknown[], T>(fn: (...args: A) => Promise<T>): (...args: A) => Promise<SenasteSvar<T>> {
   // TODO
+  //Denna blev för knepig. Chatgpt assisterade mig hela vägen. Håller fortfarande på lägger pusslet i huvudet
+  //angående funktioner som parametrar. Lägger du även till "generic functions" blir det...mer komplicerat.
+  let senasteNummer = 0;
+
+  return async (...args: A): Promise<SenasteSvar<T>> => {
+    senasteNummer++;
+    const mittNummer = senasteNummer;
+
+    try {
+      const data = await fn(...args);
+
+      if (mittNummer !== senasteNummer) {
+        return { gammal: true };
+      }
+      return { gammal: false, data };
+    } catch (fel) {
+      if (mittNummer !== senasteNummer) {
+        return { gammal: true };
+      }
+      throw fel;
+    }
+  };
 }
