@@ -13,3 +13,9 @@ Någon form av api anropning ske. Under själva anropet måste rätt parametrar 
 ## Uppdatering
 
 Visa väder info baserat på anropet. Sedan skall en rätt rekommenderas baserat detta och visas upp.
+
+## Test utfall
+
+Offline - Visade - Något gick fel: Kunde inte nå servern. Kontrollera din anslutning
+GPRS- Svårt att hinna byta, men den senaste vinner. T.ex om jag valde Kiruna
+Status Under Hämtning - Visas Laddar.... Bra återkoppling till användare så den får live feedbak.
