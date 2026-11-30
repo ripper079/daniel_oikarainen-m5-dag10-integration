@@ -48,6 +48,8 @@ let aktivtFilter: Filter = 'alla'
 let aktuellRekommendation: Rekommendation | null = null // { rubrik, ratter } eller null
 
 // ---- Menyn ----
+// Fin kod här, väldigt tydligt och flödet är påtagligt. 
+// Ritar upp meny baserad på filter och markerar billigaste lunchen
 function ritaMeny(): void {
     const ratter = filtreraMeny(meny, aktivtFilter)
     visaMeny(lista, ratter)
@@ -68,6 +70,11 @@ function ritaMeny(): void {
     }
 }
 
+// Lite mer komplex. Hämtar en menyn från som ett JSON fildata.  Detta är baserat på vilket tillstånd
+// menyn har (laddar/tomt/fel)
+// Vi har en gått igenom generics vilket medför att funktion signaturen ser 'wierd' ut
+// plus arv (inheritance) funktonalitet också. Detta fins ej i JS vanilla så det blir ...
+// min bästa kvalificerad tolking (baserad på min C#).
 function laddaMenyn(): void {
     laddaMeny(
         () => hamtaMeny(),
@@ -87,7 +94,7 @@ function laddaMenyn(): void {
         }
     )
 }
-
+//Gör filtret 'aktivt'
 kopplaFilter(filterGrupp, (filter) => {
     aktivtFilter = filter
     if (meny.length > 0) {
@@ -102,10 +109,12 @@ const orderRef = {
     summa: hamta('#order-summa'),
     tom: hamta('#order-tom')
 }
+//Lägg till en order och updatera order listan
 kopplaLaggTill(lista, (id) => {
     order = laggTillIOrder(order, id)
     visaOrder(orderRef, order, meny)
 })
+// Tömmer ordern
 hamta('#rensa-order').addEventListener('click', () => {
     order = rensaOrder()
     visaOrder(orderRef, order, meny)
@@ -117,7 +126,8 @@ const vaderFetch: FetchFn = ANVAND_RESERVDATA
     : fetch
 // TODO 1: Den här raden är redan skriven. Läs den och förklara för dig själv vad den gör.
 //   senasteVinner tar en funktion och ger tillbaka en ny version som ignorerar gamla svar.
-//   Den fungerar först när du har gjort senasteVinner i src/senaste.ts (steg 5).
+//   Den fungerar först när du har gjort senasteVinner i src/senaste.ts (steg 5)
+// Får ett promise object med a vaderinfo baserad på stad 
 const hamtaVaderSenaste = senasteVinner((stad: Stad) =>
     hamtaVader(stad.lat, stad.lon, vaderFetch)
 )
